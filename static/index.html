@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Anomaly Detection System</title>
+    <link rel="stylesheet" href="../static/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1><i class="fas fa-shield-alt"></i> Network Anomaly Detection</h1>
+            <div class="status-indicator">
+                <div class="status-dot"></div>
+                <span id="monitoringStatus">System Active</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="controls">
+    <button id="monitoringBtn" onclick="toggleMonitoring()"><i class="fas fa-play"></i> Start Monitoring</button>
+    <button onclick="clearAlerts()"><i class="fas fa-trash"></i> Clear Alerts</button>
+    <button onclick="resetAll()" class="reset-button"><i class="fas fa-sync-alt"></i> Reset All Data</button>
+</div>
+
+        <div class="dashboard">
+            <div class="card metrics-card">
+                <h2><i class="fas fa-tachometer-alt"></i> Network Metrics</h2>
+                <div class="metrics">
+                    <div class="metric">
+                        <div class="metric-value" id="packetLoss">0%</div>
+                        <div>Packet Loss</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value" id="latency">0ms</div>
+                        <div>Latency</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value" id="bandwidth">0</div>
+                        <div>Bandwidth (Mbps)</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value" id="packetsPerSec">0</div>
+                        <div>Packets/Sec</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card protocols-card">
+                <h2><i class="fas fa-network-wired"></i> Protocol Anomalies</h2>
+                <div class="protocol-container" id="protocolContainer">
+                    <!-- Protocol anomalies will be populated here -->
+                </div>
+            </div>
+
+            <div class="card anomaly-score-card">
+                <h2><i class="fas fa-exclamation-circle"></i> Anomaly Score</h2>
+                <div class="anomaly-score-container">
+                    <div class="anomaly-gauge">
+                        <div class="gauge-value" id="gaugeValue">0</div>
+                        <div class="gauge-meter">
+                            <div class="gauge-level" id="gaugeLevel"></div>
+                        </div>
+                        <div class="gauge-labels">
+                            <span>Low</span>
+                            <span>Medium</span>
+                            <span>High</span>
+                        </div>
+                    </div>
+                    <div class="anomaly-stats">
+                        <div class="anomaly-stat">
+                            <span>Current Score:</span>
+                            <span id="currentAnomalyScore">0.0</span>
+                        </div>
+                        <div class="anomaly-stat">
+                            <span>Max Score:</span>
+                            <span id="maxAnomalyScore">0.0</span>
+                        </div>
+                        <div class="anomaly-stat">
+                            <span>Avg Score:</span>
+                            <span id="avgAnomalyScore">0.0</span>
+                        </div>
+                        <div class="anomaly-status" id="anomalyStatus">Normal</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card alerts-card">
+                <h2><i class="fas fa-exclamation-triangle"></i> Recent Alerts</h2>
+                <div class="alerts" id="alertsList">
+                    <!-- Alerts will be populated here -->
+                </div>
+            </div>
+
+            <div class="card traffic-card">
+                <h2><i class="fas fa-chart-line"></i> Traffic Analysis</h2>
+                <div class="chart-container">
+                    <canvas id="trafficChart"></canvas>
+                </div>
+                <div class="chart-controls">
+                    <button onclick="changeChartType('line')"><i class="fas fa-chart-line"></i></button>
+                    <button onclick="changeChartType('bar')"><i class="fas fa-chart-bar"></i></button>
+                    <select id="timeRangeSelect" onchange="updateTimeRange()">
+                        <option value="10">Last 10 points</option>
+                        <option value="20">Last 20 points</option>
+                        <option value="30">Last 30 points</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Network Anomaly Detection System © 2025</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.7.0/chart.min.js"></script>
+    <script src="../static/script.js"></script>
+</body>
+</html>
